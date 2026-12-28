@@ -1176,7 +1176,7 @@ const results = await traverseEitherAsync([
 ]);
 // right([10, 20])
 
-const withError = await traverseEitherAsync([
+const withError = await traverseEitherAsync<string, number>([
   right(Promise.resolve(10)),
   left("fetch failed"),
 ]);
