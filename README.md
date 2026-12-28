@@ -945,10 +945,13 @@ const validateAge = (age: number): Validate<FieldError, number> => {
   return errors.length > 0 ? invalid(errors) : valid(age);
 };
 
-// Run all validations and collect every error
-const result = validateName("")
-  .combine(validateEmail("not-an-email"))
-  .combine(validateAge(-5));
+const form = { name: "", email: "not-an-email", age: -5 };
+
+// Run all validations and collect every error.
+// combine needs the same value type on both sides, so each field maps to the whole form.
+const result = validateName(form.name).map(() => form)
+  .combine(validateEmail(form.email).map(() => form))
+  .combine(validateAge(form.age).map(() => form));
 
 if (result.isInvalid()) {
   result.unwrapInvalid().forEach(e =>
@@ -1173,7 +1176,7 @@ const results = await traverseEitherAsync([
 ]);
 // right([10, 20])
 
-const withError = await traverseEitherAsync([
+const withError = await traverseEitherAsync<string, number>([
   right(Promise.resolve(10)),
   left("fetch failed"),
 ]);
