@@ -1,3 +1,9 @@
+## [2.0.1](https://github.com/ngwes/mini-fp/compare/v2.0.0...v2.0.1) (2026-12-28)
+
+### Bug Fixes
+
+* ship the Apache-2.0 license and notice with the package ([c6913ff](https://github.com/ngwes/mini-fp/commit/c6913ffa714f91d443691e92dfe6474a0bdf7c3d))
+
 # [2.0.0](https://github.com/ngwes/mini-fp/compare/v1.5.1...v2.0.0) (2026-10-29)
 
 
